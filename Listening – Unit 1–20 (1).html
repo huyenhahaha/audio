@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening – Unit 1–20</title>
+<style>
+:root{--bg:#f4f6fb;--fg:#1b2333;--card:#fff;--mut:#667085;--pri:#2563eb;--soft:#e0e9ff;--line:#dfe4ee;--nbg:#fff6d6;--nfg:#7a5c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141d;--fg:#e8ecf4;--card:#1a2030;--mut:#9aa4b8;--pri:#6b9bff;--soft:#23305a;--line:#2a3247;--nbg:#3a3015;--nfg:#f0d98a}}
+:root[data-theme="dark"]{--bg:#10141d;--fg:#e8ecf4;--card:#1a2030;--mut:#9aa4b8;--pri:#6b9bff;--soft:#23305a;--line:#2a3247;--nbg:#3a3015;--nfg:#f0d98a}
+html,body{height:100%;margin:0}
+body{display:flex;background:var(--bg);color:var(--fg);font:20px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background-color:var(--bg)}
+nav{width:170px;flex:none;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:12px 10px}
+nav h2{margin:4px 8px 10px;font-size:18px;color:var(--mut)}
+nav button{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:9px 14px;margin:3px 0;border:0;border-radius:10px;background:none;color:var(--fg);cursor:pointer}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--pri);color:#fff;font-weight:600}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{padding:12px 24px;border-bottom:1px solid var(--line);background:var(--card);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+header h1{margin:0;font-size:24px}
+header .st{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--mut)}
+select{font:inherit;font-size:15px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:190px}
+#list{flex:1;overflow-y:auto;padding:8px 24px 24px}
+.row{display:flex;gap:16px;align-items:baseline;padding:12px 20px;margin:8px 0;border-radius:14px;background:var(--card);border:2px solid transparent;font-size:23px;line-height:1.4;cursor:pointer}
+.row:hover{border-color:var(--line)}
+.row.on{border-color:var(--pri);background:var(--soft)}
+.row .n{flex:none;min-width:1.4em;color:var(--mut);font-size:.7em;font-weight:600}
+.row.nar{background:var(--nbg);color:var(--nfg);font-size:18px;font-style:italic}
+.row.h{background:none;color:var(--pri);font-size:20px;font-weight:700;margin-top:26px;padding-left:4px}
+.row.h.on{background:var(--soft)}
+.sp{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;font-size:.55em;font-weight:700;color:#fff;margin-right:.6em;vertical-align:middle;background:#2563eb}
+.sp.b{background:#d97706}
+footer{background:var(--card);border-top:1px solid var(--line);padding:12px 24px}
+.bar{display:flex;align-items:center;gap:14px}
+#sl{flex:1;height:10px;accent-color:var(--pri)}
+#pos{min-width:110px;text-align:right;color:var(--mut);font-size:18px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:8px}
+.ctl button{font:inherit;font-size:20px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.ctl button:hover{background:var(--soft)}
+.ctl button.pl{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700;min-width:120px;font-size:22px}
+.ctl label{font-size:15px;color:var(--mut)}
+@media(max-width:700px){nav{width:96px}nav button{padding:8px;font-size:17px}.row{font-size:19px}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<nav id="nav"><h2>Danh sách</h2></nav>
+<main>
+<header>
+<h1 id="ttl">Unit 1</h1>
+<div class="st">
+<label>Giọng A <select id="vA"></select></label>
+<label>Giọng B <select id="vB"></select></label>
+<label>Tốc độ <select id="rt"><option value="0.7">Chậm</option><option value="0.85" selected>Vừa</option><option value="1">Bình thường</option></select></label>
+<label>Nghỉ giữa câu <select id="gp"><option value="2">2 giây</option><option value="4" selected>4 giây</option><option value="6">6 giây</option><option value="8">8 giây</option></select></label>
+<label><input type="checkbox" id="one" checked> Bấm câu chỉ phát 1 câu</label>
+</div>
+</header>
+<div id="list"></div>
+<footer>
+<div class="bar"><input type="range" id="sl" min="0" max="0" value="0"><span id="pos"></span></div>
+<div class="ctl">
+<button id="bp" title="Câu trước (←)">⏮ Câu trước</button>
+<button id="rp" title="Nghe lại câu (R)">↺ Nghe lại câu</button>
+<button id="pl" class="pl" title="Phát / Dừng (Space)">▶ Phát</button>
+<button id="bn" title="Câu sau (→)">Câu sau ⏭</button>
+<label><input type="checkbox" id="lp"> Lặp lại câu</label>
+<label id="msg">Nên dùng Chrome hoặc Edge để có giọng đọc tốt nhất.</label>
+</div>
+</footer>
+</main>
+<script>
+const RAW=[
+`#Part 1: Listen and number the picture. There is one example.
+I'm Minh.
+~Can you see number 1? Now listen and number the picture.
+This is Mary.
+Hello, I'm Lucy.
+Goodbye.
+Hi, my name is Ben.
+#Part 2: Listen and circle. There is one example.
+Hi, I'm Mary. Nice to meet you.
+~Can you see the circle? Now listen and circle A or B.
+Hello, my name is Mai. It's nice to meet you.
+I'm sorry. What is your name again?|My name is Lucy.
+Hello, I'm Ben.|Hi, Ben. I'm Mai.
+Hi, how are you?|I'm fine, thank you.`,
+`#Part 1: Listen and draw a line. There is one example.
+I'm seven years old.
+~Can you see the line? Now listen and draw a line.
+I'm ten years old.
+I'm six years old.
+I'm nine years old.
+I'm eight years old.
+I'm five years old.
+#Part 2: Listen and write a name or a number. There is one example.
+I'm six years old.
+~Can you see the number six? Now listen and write.
+What's your name?|My name is Linda.|How do you spell your name?|L. I. N. D. A.
+How old are you?|I'm eight years old. It's my birthday today.
+Are you seven years old?|No, I'm nine years old.
+Is your name Quan?|No, my name is Minh. M. I. N. H.
+Hi, I'm Lucy. How old are you?|Hi Lucy, I'm ten years old.`,
+`#Part 1: Listen and tick. There is one example.
+This is Lucy.
+~Can you see the tick? Now listen and tick.
+That is Bill.
+That is Mary.
+This is Ben.
+This is Mr Long.
+#Part 2: Listen and draw a line. There is one example.
+~Can you see the line? Now listen and draw a line.
+This is Mai.
+That is Bill.
+Is this Mary?|No, it isn't. This is Lucy.
+This is Ms Hoa.
+Who is this?|It's Ben.
+This is Mary.
+Is that Mai?|No, it isn't. That is Linh.
+Is that Mr Long?|Yes, it is.
+Look, that is Nam. He is my new friend.`,
+`#Part 1: Listen and circle. Question 1 is done for you.
+It's a nose.
+~Can you see the circle? Now listen and circle A or B.
+It's an eye.
+It's an ear.
+It's a hand.
+It's my hair.
+It's my face.
+It's my mouth.
+#Part 2: Listen and number. There is one example.
+Touch your ears.
+~Can you see number 1? Now listen and number.
+Touch your nose.
+Open your mouth.
+Open your eyes.
+Touch your hair.`,
+`#Part 1: Listen and complete the sentences. Sentence 1 is done for you.
+My name is Ben. I like singing.
+~Can you see the underlined word: singing? Now listen and complete the sentences.
+Hi, I'm Bill. I like swimming.
+What is your hobby?|I like running. What's your hobby?|It's dancing.
+Hello, my name is Mai. I like cooking.
+Hi, I'm Mary. I'm eight years old. I like drawing.
+I don't like walking. I like swimming.
+Hello. My name is Lucy. I like painting.
+#Part 2: Listen and circle. There is one example.
+I like drawing.
+~Can you see the circle? Now listen and circle A or B.
+What is your hobby?|I like singing.
+Is your hobby swimming?|No, it isn't. I like dancing.
+I like painting.
+Do you like cooking?|Yes, I do. I like cooking.
+Do you like dancing?|No, I don't. I like swimming.
+What is your hobby?|It's walking.
+I don't like cooking. I like painting.`,
+`#Part 1: Listen and draw a line. There is one example.
+~Can you see the line? Now listen and draw lines.
+It's our music room.
+It's our library.
+It's our art room.
+It's our school.
+It's our classroom.
+It's our computer room.
+It's our playground.
+It's our gym.
+#Part 2: Listen and tick. The first sentence is done for you.
+Let's go to the gym.
+Let's go to the music room.|No, I like painting. Let's go to the art room.
+Let's go to the playground.|No, it's time to learn. Let's go to the classroom.
+Is this your school?|Yes, it is.
+Do you like reading?|Yes, I do. Let's go to the library.
+Let's go to the playground.|OK!
+What is your hobby?|I like singing. Let's go to the music room.
+Is this our art room?|No, it isn't. It's our computer room.`,
+`#Part 1: Listen and circle. There is one example.
+Open the book, please!
+May I come in?|Yes, you can.
+Sit down, please!
+May I go out?|Yes, you can.
+Close your book!
+Our teacher is coming. Class, stand up!
+Good morning, class.|Good morning, teacher.
+#Part 2: Listen and complete the sentences. The first sentence is done for you.
+Hello, my name is Jack. I'm ten years old.
+~Can you see the underlined word: ten? Now listen and complete the sentences.
+What is your hobby?|I like dancing.
+Open your eyes, please.
+Is your hobby walking?|No, it isn't. I like swimming.
+Stand up, please!
+Is that our computer room?|Yes, it is.
+May I come in, please?
+Open your book.`,
+`#Part 1: Listen and tick or cross. There are two examples.
+I have two pens.
+I have a school bag.
+I have an eraser.
+I have four books.
+I have two pencils and three rulers.
+Do you have a pencil case?|No, I don't.
+I have five pencils.
+I have four notebooks.
+How many erasers do you have?|I have three erasers.
+I have one notebook and one pen.
+#Part 2: Listen and circle. There is one example.
+I have a pencil.
+Do you have an eraser?|Yes, I do.
+Do you have a pen?|No, I don't. I have a ruler.
+Do you have a school bag?|Yes, I do.
+Do you have a pencil?|No, I don't. I have a pencil case.
+I have a pen and a ruler.
+Do you have a notebook?|Yes, I do.
+Do you have a notebook?|No, I don't. I have a book.`,
+`#Part 1: Listen, number and color. There is one example.
+I have a red school bag.
+I have an orange pencil case.
+I have a green pen.
+I have a black book.
+I have a blue ruler.
+I have a yellow pencil.
+I have a white eraser.
+I have a brown notebook.
+#Part 2: Listen and complete the sentences. There is one example.
+I have a pen. It's black.
+~Can you see the underlined word: black? Now listen and complete the following sentences.
+I have five pencils. They're orange.
+I have a ruler. It's yellow.
+I have three erasers. They're brown.
+Do you have a notebook?|Yes, I do. I have four. They are white.
+I have a green school bag. What color is your school bag?|It's red.
+I have six books. They are blue and black.
+Is your pencil case red?|No, it isn't. It's yellow.`,
+`#Part 1: Listen and draw a line. There is one example.
+What do you do at break time?|I play football.
+What do you do at break time?|I play badminton.
+Do you play basketball at break time?|No, I don't. I play volleyball.
+What do you do at break time?|I play table tennis.
+I like singing. I sing at break time.
+What do you do at break time?|I do word puzzles.
+I play basketball at break time.
+At break time I play football. How about you?|I play chess.
+What is your hobby?|I like painting. I paint at break time.
+I don't like playing chess. I chat with friends at break time.
+#Part 2: Listen and complete the text. The first one is done for you.
+My name is Ben. I'm nine years old.
+I have many school things: two blue school bags, six books, five erasers, three yellow pencils, a pencil case, four pens and two red rulers.
+I like cooking and swimming.
+At break time I play badminton and chat with my friends.
+I also do word puzzles and play table tennis with my brother.`,
+`#Part 1: Listen and circle. There is one example.
+It's my brother.
+It's my sister.
+It's my father.
+It's my mother.
+Is that your brother?|No, it's my sister.
+Who's this?|It's my father.
+#Part 2: Listen and complete the text.
+My name is Lucy. I'm ten years old. I like dancing.
+There are four people in my family: my father, my mother, my brother and I.
+My father is thirty-nine years old. He likes playing basketball.
+My mother is thirty-six years old. She likes cooking.
+My brother is seven years old. He likes playing football.
+I love my family.`,
+`#Part 1: Listen and tick or cross. The first sentence is done for you.
+She is a teacher.
+He is a farmer.
+What is her job?|She is a doctor.
+Is she a singer?|Yes, she is.
+What is his job?|He is a worker.
+Is he a farmer?|No, he isn't. He is a driver.
+My father is a cook.
+Is she a teacher?|No, she is a doctor.
+#Part 2: Listen and complete the sentences. There is one example.
+She is a cook.
+He is a doctor.
+My father is a driver.
+This is my mother. She is a nurse.
+What is his job?|He is a worker.
+Is she a doctor?|No, she isn't. She is a teacher.
+She is a singer.
+He isn't a driver. He is a farmer.`,
+`#Part 1: Listen and fill in the blanks.
+The chairs are in the bedroom.
+The books are on the chair.
+The lamp is on the table.
+The table is in the living room.
+Where are the chairs?|They're in the kitchen.
+Is the ruler on the table?|No, it's in the pencil case.
+Where is your mother?|She is in the bathroom.
+The pencil isn't in the school bag. It's on the notebook.
+#Part 2: Listen and draw a line. There is one example.
+Where is the house?|It's there.
+Where is the bedroom?|It's there.
+Where is the table?|It's here.
+Where is the kitchen?|It's here.
+Where is the living room?|It's here.
+Where is the chair?|It's here.
+Where is the bathroom?|It's there.
+Where is the lamp?|It's there.`,
+`#Part 1: Listen and circle. There is one example.
+There are two beds in the bedroom.
+There is a window in the kitchen.
+There are two chairs in the living room.
+There is a small door in the bedroom.
+There are three pillows on the bed.
+There is a desk in the bedroom.
+#Part 2: Listen and tick or cross. There are two examples.
+The chair is small.
+The bed is big.
+The school bag is old.
+The window is small.
+The door is small.
+The desk is new.
+The lamp is old.
+There is a red pillow.
+The table is big.
+The chair is new.`,
+`#Part 1: Listen and circle. There is one example.
+I'd like some bread and eggs, please.
+I'd like some rice and chicken, please.
+I'd like some rice and fish, please.
+What would you like to eat?|I'd like some beans and meat, please.
+What would you like to drink?|I'd like some milk, please.
+Would you like some juice?|No, thanks. I'd like some water, please.
+Would you like some bread and chicken?|Some bread and meat, please.|OK.
+#Part 2: Listen and write. The first one is done for you.
+Nam, what would you like to eat?|I'd like some fish and eggs, please.
+Ben, what would you like to eat?|I'd like some bread, meat and beans, please.
+Anna, what would you like to eat?|I'd like some rice and chicken, please.
+Mary, what would you like to eat and drink?|I'd like some eggs, meat and water, please.
+Minh, would you like some bread and milk?|Yes, please.
+Linda, what would you like to drink?|I'd like some juice, please.
+I'd like some rice and meat. How about you, Bill?|I'd like some fish, beans and water.`,
+`#Part 1: Listen and tick or cross. There are two examples.
+I have some dogs.
+I have two rabbits.
+I have three pens.
+I have a dog.
+I have two parrots.
+I have five cats.
+I have some birds.
+I have many birds.
+I have many pencils.
+I have some goldfish.
+I have many cats.
+I have some birds.
+#Part 2: Listen and rewrite the following sentences.
+I have a dog and two cats.
+I have a goldfish.
+I have many birds.
+I have a bird and many parrots.
+I have two goldfish and a dog.
+Do you have any cats?|No, I don't.
+How many parrots do you have?
+I have a goldfish and some birds.`,
+`#Part 1: Listen and complete the following sentences.
+I have a teddy bear.
+She has a new kite.
+My sister has a plane and a doll.
+They have two boats.
+He has a yellow doll and a red bus.
+She has a truck and three cars.
+Lucy has a big train.
+They have two old dolls and a small ship.
+#Part 2: Listen and number the picture. There is one example.
+They have a car and a kite.
+She has a big teddy bear and a small doll.
+He has a bus and two trucks.
+They have a red car and two planes.
+My brother has a blue train and a bus.
+My sister has a green plane and two dolls.
+I have a big ship and two kites.
+They have three cars.`,
+`#Part 1: Listen and number the picture. There is one example.
+I'm writing.
+What are you doing?|I'm watching TV.
+I'm reading.
+Are you dancing?|No, I'm listening to music.
+I'm drawing a picture.
+What are you doing?|I'm playing basketball.
+I'm singing.
+I'm not singing. I'm dancing.
+#Part 2: Listen and write. There is one example.
+Ben, what are you doing?|I'm listening to music.
+Anna, what are you doing?|I'm singing and dancing.
+Lucy, what are you doing?|I'm drawing and painting a picture.
+Jill, are you playing table tennis?|No, I'm playing basketball.
+What are you doing, Mary?|I'm reading and writing.
+I'm watching TV. What are you doing, Mai?|I'm cooking and listening to music.
+Linh, are you drawing a picture?|Yes, I am. And I'm singing, too.
+Jim, what are you doing?|I'm watching TV.`,
+`#Part 1: Listen and complete the following text.
+My name is Linh. I am eleven years old. I like dancing. I am singing and painting in my bedroom.
+My father is a driver. He likes reading. He is walking and running.
+My mother is a teacher. She likes playing badminton. She is cooking in the kitchen.
+My brother is eight years old. He likes cycling. He is flying a kite in the garden.
+My sister is six years old. She likes skating. She is skipping with her friends.
+We are a happy family.
+#Part 2: Listen and draw a line. There is one example.
+What's he doing?|He's running.
+Is he walking?|No, he isn't. He's cycling.
+What's she doing?|She's painting.
+Is he flying a kite or skating?|He's flying a kite.
+What's she doing?|She's playing badminton.
+He is not walking. He's skating.
+What is she doing?|She is skipping.
+Is he walking?|Yes, he is.`,
+`#Part 1: Listen and number the picture. There is one example.
+What can you see?|I can see a monkey.
+What can you see?|I can see a parrot.
+Can you see a tiger?|No, I can see a peacock.
+I can see a monkey. What can you see?|I can see a horse.
+Can you see an elephant or a tiger?|I can see an elephant.
+Wow, I can see a tiger. It's big.
+#Part 2: Listen and circle. There is one example.
+What is the bird doing?|It's flying.
+What is the monkey doing?|It's climbing.
+What is the parrot doing?|It's singing.
+What is the tiger doing?|It's running.
+Is the parrot flying?|No, it isn't. It's counting.
+What is the elephant doing?|It's dancing.
+I can see a horse. It's not running. It's walking.
+Is the monkey swinging?|Yes, it is.
+I can see a peacock. It's dancing.`];
+
+const $=s=>document.getElementById(s);
+const sel=[$("vA"),$("vB")];
+let items=[],cur=0,tok=0,playing=false,unit=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const en=()=>speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+
+function fill(){
+  const vs=en();
+  const html=vs.length?vs.map((v,k)=>'<option value="'+k+'">'+v.name+'</option>').join(""):'<option value="-1">(chưa có giọng Anh)</option>';
+  const f=vs.findIndex(v=>/female|samantha|zira|jenny|aria|susan|karen|serena|libby|sonia|hazel/i.test(v.name));
+  const m=vs.findIndex(v=>/(^|\W)male|david|mark|guy|daniel|ryan|george|james|alex|fred/i.test(v.name)&&!/female/i.test(v.name));
+  const keep=sel.map(s=>s.value);
+  sel.forEach((s,j)=>{
+    s.innerHTML=html;
+    if(keep[j]!==""&&s.querySelector('option[value="'+keep[j]+'"]'))s.value=keep[j];
+    else s.value=String(j?(m>=0?m:Math.min(1,vs.length-1)):(f>=0?f:0));
+  });
+}
+
+function parse(i){
+  items=[];let n=0;
+  RAW[i].split("\n").forEach(l=>{
+    l=l.trim();if(!l)return;
+    if(l[0]==="#"){n=0;items.push({k:"h",t:[l.slice(1)]});}
+    else if(l[0]==="~")items.push({k:"n",t:[l.slice(1)]});
+    else items.push({k:"s",n:++n,t:l.split("|")});
+  });
+}
+const show=t=>t.replace(/'/g,"\u2019");
+
+function render(){
+  $("ttl").textContent="Unit "+(unit+1);
+  $("list").innerHTML=items.map((it,i)=>{
+    const c=it.k==="s"?"row":"row "+it.k;
+    const num=it.k==="s"?'<span class="n">'+it.n+'.</span>':"";
+    const body=it.t.map((x,k)=>(it.t.length>1?'<div><span class="sp'+(k%2?" b":"")+'">'+(k%2?"B":"A")+"</span>":"<div>")+show(x)+"</div>").join("");
+    return '<div class="'+c+'" id="r'+i+'" data-i="'+i+'">'+num+"<div>"+body+"</div></div>";
+  }).join("");
+  $("sl").max=items.length-1;
+  setCur(0);
+}
+
+function setCur(i){
+  cur=i;
+  document.querySelectorAll(".row.on").forEach(e=>e.classList.remove("on"));
+  const r=$("r"+i);
+  if(r){r.classList.add("on");r.scrollIntoView({block:"center",behavior:"smooth"});}
+  $("sl").value=i;
+  $("pos").textContent="Dòng "+(i+1)+" / "+items.length;
+}
+
+function say(text,j,narr){
+  return new Promise(res=>{
+    const vs=en(),x=new SpeechSynthesisUtterance(text);
+    const v=vs[+sel[j].value];
+    if(v)x.voice=v;
+    x.lang=v?v.lang:"en-US";
+    x.rate=+$("rt").value*(narr?0.95:1);
+    if(sel[0].value===sel[1].value)x.pitch=j?0.7:1.3;
+    x.onend=x.onerror=()=>res();
+    speechSynthesis.speak(x);
+  });
+}
+
+function ui(){$("pl").textContent=playing?"⏸ Dừng":"▶ Phát";}
+function stop(){tok++;speechSynthesis.cancel();playing=false;ui();}
+
+async function run(i,once){
+  const my=++tok;
+  speechSynthesis.cancel();
+  playing=true;ui();
+  for(;i<items.length;i++){
+    if(my!==tok)return;
+    setCur(i);
+    const it=items[i];
+    if(it.k==="s"&&it.t.length===1){
+      await say("Number "+it.n+".",0,false);
+      if(my!==tok)return;
+      await wait(400);
+      if(my!==tok)return;
+    }
+    for(let k=0;k<it.t.length;k++){
+      const dlg=it.k==="s"&&it.t.length>1;
+      await say(it.t[k],dlg?k%2:0,it.k!=="s");
+      if(my!==tok)return;
+      if(k<it.t.length-1){await wait(700);if(my!==tok)return;}
+    }
+    if(once){playing=false;ui();return;}
+    await wait(it.k==="s"?(+$("gp").value)*1000:900);
+    if(my!==tok)return;
+    if($("lp").checked)i--;
+  }
+  playing=false;ui();
+}
+
+function go(i,once){i=Math.max(0,Math.min(items.length-1,i));if(once===undefined){once=!playing;}stop();setCur(i);if(!once||true)run(i,once);}
+
+function loadUnit(u){
+  stop();unit=u;parse(u);render();
+  document.querySelectorAll("#nav button").forEach((b,k)=>b.classList.toggle("on",k===u));
+}
+
+// events
+$("nav").insertAdjacentHTML("beforeend",RAW.map((_,k)=>'<button>Unit '+(k+1)+"</button>").join(""));
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)loadUnit([...$("nav").querySelectorAll("button")].indexOf(b));});
+$("list").addEventListener("click",e=>{
+  const r=e.target.closest(".row");if(!r)return;
+  const i=+r.dataset.i;
+  stop();setCur(i);run(i,$("one").checked);
+});
+$("pl").onclick=()=>{if(playing)stop();else run(cur,false);};
+$("rp").onclick=()=>{stop();run(cur,true);};
+$("bp").onclick=()=>{const w=playing;stop();setCur(Math.max(0,cur-1));w?run(cur,false):run(cur,true);};
+$("bn").onclick=()=>{const w=playing;stop();setCur(Math.min(items.length-1,cur+1));w?run(cur,false):run(cur,true);};
+$("sl").oninput=e=>setCur(+e.target.value);
+$("sl").onchange=e=>{const w=playing;stop();setCur(+e.target.value);if(w)run(cur,false);};
+document.addEventListener("keydown",e=>{
+  if(/SELECT|INPUT/.test(e.target.tagName)&&e.target.type!=="checkbox"&&e.target.type!=="range")return;
+  if(e.code==="Space"){e.preventDefault();$("pl").click();}
+  else if(e.key==="ArrowRight")$("bn").click();
+  else if(e.key==="ArrowLeft")$("bp").click();
+  else if(e.key==="r"||e.key==="R")$("rp").click();
+});
+speechSynthesis.onvoiceschanged=fill;
+fill();
+loadUnit(0);
+</script>
+</body>
+</html>
